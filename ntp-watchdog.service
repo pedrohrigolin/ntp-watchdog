@@ -1,0 +1,22 @@
+[Unit]
+Description=NTP Watchdog — robust NTP sync for kernel 3.4
+Documentation=man:ntpdate(8)
+# Start after network is available, without blocking boot
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ntp-watchdog
+# Restart automatically if the script dies for any reason
+Restart=always
+RestartSec=10
+# Explicit PATH so the script finds ping/ntpdate regardless of caller
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Kernel 3.4 does not support all modern sandboxing directives;
+# keeping only what is compatible
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ntp-watchdog
+
+[Install]
+WantedBy=multi-user.target
