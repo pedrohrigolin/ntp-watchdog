@@ -1,5 +1,7 @@
 # ntp-watchdog
 
+> **Language / Idioma:** [English](README.en.md) | **[🟢 Português]**
+
 Serviço de sincronização NTP robusto para sistemas com kernel 3.4 (Allwinner H3 / Armbian).  
 Substitui o `systemd-timesyncd`, que não funciona corretamente nesse kernel, utilizando `ntpdate` com detecção automática de reconexão de rede.
 
