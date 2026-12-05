@@ -2,6 +2,8 @@
 
 > **Language / Idioma:** **[🟢 English]** | [Português](README.md)
 
+> **Note:** this project was developed with the help of Claude (AI). I only reviewed the code and tested it on the **MXQ PRO 4K (Allwinner H3)** box, running **kernel 3.4**, **Armbian 5.75** (**Ubuntu Xenial 16.04**). Review it before using in production.
+
 Robust NTP synchronisation service for systems running kernel 3.4 (Allwinner H3 / Armbian).  
 Replaces `systemd-timesyncd`, which does not work correctly on this kernel, using `ntpdate` with automatic network reconnection detection.
 
